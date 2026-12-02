@@ -20,6 +20,96 @@ st.set_page_config(page_title="UHI Intensity Analyzer", layout="wide")
 URBAN_COLOR = "#f47230"  # orange = warm = city
 RURAL_COLOR = "#257de0"  # blue = cool = countryside
 
+# ----- Custom design (CSS only, no logic) -----
+st.markdown(
+    """
+    <style>
+    /* Page background */
+    .stApp {
+        background: linear-gradient(180deg, #f4f8fc 0%, #fdf3ec 100%);
+        color: #1f2933;
+    }
+    #MainMenu, footer {visibility: hidden;}
+
+    /* Main title: orange-to-blue gradient */
+    h1 {
+        background: linear-gradient(90deg, #f47230, #257de0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800 !important;
+        padding-bottom: 0.3rem;
+        border-bottom: 3px solid #f47230;
+        display: inline-block;
+    }
+    h2, h3 {
+        color: #1b3a57 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #fff1e6 0%, #e8f1fc 100%);
+        border-right: 2px solid #f4723033;
+    }
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] label {
+        color: #1b3a57 !important;
+        font-weight: 600 !important;
+    }
+
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background-color: #ffffff;
+        padding: 18px 20px;
+        border-radius: 14px;
+        border-top: 5px solid #f47230;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    [data-testid="stMetricLabel"] p {
+        color: #5b6b7a !important;
+        font-weight: 600;
+    }
+    [data-testid="stMetricValue"] {
+        color: #1f2933 !important;
+        font-weight: 800;
+    }
+    /* Card 2 = blue, card 3 = purple (works in both rows of cards) */
+    [data-testid="column"]:nth-of-type(2) [data-testid="stMetric"],
+    [data-testid="stColumn"]:nth-of-type(2) [data-testid="stMetric"] {
+        border-top-color: #257de0;
+    }
+    [data-testid="column"]:nth-of-type(3) [data-testid="stMetric"],
+    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"] {
+        border-top-color: #8e44ad;
+    }
+
+    /* Heat classification banner */
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+        font-weight: 700;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Table expander */
+    [data-testid="stExpander"] {
+        background-color: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #d9e2ec;
+    }
+
+    /* Chart and contributing-factors table */
+    [data-testid="stPlotlyChart"],
+    [data-testid="stDataFrame"] {
+        background-color: #ffffff;
+        padding: 10px;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 @st.cache_data
 def load_data():
