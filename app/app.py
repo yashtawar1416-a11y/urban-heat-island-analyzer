@@ -121,7 +121,7 @@ def load_data():
 
 df = load_data()
 
-# The years covered by the dataset, for example "2022-2026"
+# The years covered by the dataset, for example "2024-2026"
 first_year = df["date"].dt.year.min()
 last_year = df["date"].dt.year.max()
 year_range = f"{first_year}-{last_year}"
@@ -133,17 +133,11 @@ st.sidebar.header("Choose a reading")
 city = st.sidebar.selectbox("City", sorted(df["city"].unique()))
 
 city_df = df[df["city"] == city]
-
-# Year drop-down: the last 5 years that exist in the data (newest selected)
-years = [int(y) for y in sorted(city_df["date"].dt.year.unique())[-5:]]
-selected_year = st.sidebar.selectbox("Year", years, index=len(years) - 1)
-
-year_df = city_df[city_df["date"].dt.year == selected_year]
 selected_date = st.sidebar.date_input(
     "Date",
-    value=year_df["date"].min().date(),
-    min_value=year_df["date"].min().date(),
-    max_value=year_df["date"].max().date(),
+    value=city_df["date"].min().date(),
+    min_value=city_df["date"].min().date(),
+    max_value=city_df["date"].max().date(),
 )
 
 # Find that day's reading
